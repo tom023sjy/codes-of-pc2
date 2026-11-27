@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+ls | grep upload.cpp > /dev/null
+g++ upload.cpp -std=c++14 -O2 -static -g3 -Wall -o run
+ls | grep data.in > /dev/null
+time ./run < data.in > data.out
+ls | grep data.ans > /dev/null
+diff -BZ data.out data.ans
