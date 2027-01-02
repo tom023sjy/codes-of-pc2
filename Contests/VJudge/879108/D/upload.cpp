@@ -35,7 +35,7 @@ int ans = 0;
 void solve(int id, int ft) {
     for (Point nxt : g[id])
         if (nxt.id != ft) {
-            dfs(nxt.id, id);
+            solve(nxt.id, id);
             d[id] += d[nxt.id];
         }
     ans += min(d[id] * f[id].cs, f[id].cl);
@@ -47,7 +47,7 @@ signed main() {
         int u, v, cs, cl;
         cin >> u >> v >> cs >> cl;
         g[u].push_back({v, cs, cl});
-        g[v].push_back({v, cs, cl});
+        g[v].push_back({u, cs, cl});
     }
     init(n);
     for (int i = 2; i <= n; i ++)
